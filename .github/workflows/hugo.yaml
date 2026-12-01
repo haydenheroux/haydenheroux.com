@@ -120,10 +120,13 @@ jobs:
       - name: Build
         run: |
           echo "Building the project..."
+          # Cache the Pages base URL, but force the https scheme so the generated
+          # absolute URLs never produce mixed content.
+          BASE_URL="https://${{ steps.pages.outputs.host }}${{ steps.pages.outputs.base_path }}"
           hugo build \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --baseURL "${BASE_URL}/" \
             --cacheDir "${{ runner.temp }}/.cache/hugo"
 
       - name: Cache save
