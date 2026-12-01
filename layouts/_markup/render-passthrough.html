@@ -1,0 +1,13 @@
+{{- /*
+  Server-side math rendering with Hugo's embedded KaTeX.
+  Requires [markup.goldmark.extensions.passthrough] (enabled in hugo.toml).
+  The KaTeX stylesheet is pulled in by static/css/custom.css.
+*/ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- errorf "failed to render math %q: %s" $.Inner . -}}
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}

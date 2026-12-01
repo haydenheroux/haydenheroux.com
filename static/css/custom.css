@@ -1,0 +1,28 @@
+/* Site overrides for the risotto theme (palette: catppuccin-macchiato). */
+
+/* KaTeX stylesheet — version pinned to the KaTeX embedded in Hugo. */
+@import url("https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css");
+
+/* Math */
+.katex { font-size: 1.05em; }
+
+/* Long display equations scroll instead of overflowing the column. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Mermaid diagrams */
+pre.mermaid {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}

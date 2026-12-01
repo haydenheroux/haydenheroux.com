@@ -1,0 +1,37 @@
+{{- /*
+  Renders ```mermaid fenced blocks as live diagrams.
+
+  The ESM bundle is imported once per page (guarded via Page Store) and run
+  after the document parses, so every diagram on the page is rendered. Colours
+  are read from the active base16 palette, so diagrams follow the theme.
+*/ -}}
+{{- if not (.Page.Store.Get "mermaid") -}}
+  {{- .Page.Store.Set "mermaid" true -}}
+  {{- $version := "11" -}}
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@{{ $version }}/dist/mermaid.esm.min.mjs';
+
+    const palette = getComputedStyle(document.documentElement);
+    const token = (name, fallback) => palette.getPropertyValue(name).trim() || fallback;
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        background: token('--base00', '#24273a'),
+        primaryColor: token('--base02', '#363a4f'),
+        primaryTextColor: token('--base05', '#cad3f5'),
+        primaryBorderColor: token('--base04', '#5b6078'),
+        secondaryColor: token('--base01', '#1e2030'),
+        tertiaryColor: token('--base00', '#24273a'),
+        lineColor: token('--base0D', '#8aadf4'),
+        textColor: token('--base05', '#cad3f5'),
+        fontFamily: 'inherit',
+        fontSize: '15px'
+      }
+    });
+
+    await mermaid.run({ querySelector: '.mermaid' });
+  </script>
+{{- end -}}
+<pre class="mermaid">{{ .Inner | htmlEscape }}</pre>
