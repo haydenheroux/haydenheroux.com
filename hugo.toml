@@ -1,7 +1,11 @@
-baseURL = 'https://example.org/'
+baseURL = 'https://haydenheroux.github.io/haydenheroux.com/'
 locale = 'en-us'
 title = 'Hayden Heroux'
 author = 'Hayden Heroux'
+
+[caches]
+  [caches.images]
+    dir = ':cacheDir/images'
 
 [menu]
   [[menu.main]]
