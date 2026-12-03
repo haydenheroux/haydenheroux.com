@@ -76,8 +76,9 @@ path = 'github.com/joeroe/risotto'
     ordered = true
 
 [markup.highlight]
-  noClasses = true
+  # Emit classes instead of inline styles so the palette lives in static/css/chroma.css.
+  noClasses = false
   codeFences = true
   guessSyntax = true
   tabWidth = 4
-  style = 'monokai'
+  style = 'catppuccin-macchiato'

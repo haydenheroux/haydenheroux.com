@@ -1,0 +1,84 @@
+/* Tree-sitter code blocks, written by tools/treesitter-highlight.mjs.
+   Colours follow catppuccin/nvim's treesitter capture mapping so blocks look
+   the way they would in an editor using Catppuccin Macchiato. */
+
+:root {
+  /* Macchiato accents the base16 palette in palettes/ doesn't carry. */
+  --sky: #91d7e3;
+  --sapphire: #7dc4e4;
+  --pink: #f5bde6;
+  --maroon: #ee99a0;
+  --overlay0: #6e738d;
+  --overlay2: #939ab7;
+}
+
+.highlight pre.ts {
+  color: var(--base05);
+  tab-size: 4;
+}
+
+.ts-comment {
+  color: var(--overlay0);
+  font-style: italic;
+}
+
+.ts-keyword,
+.ts-macro,
+.ts-tag {
+  color: var(--base0E);
+}
+
+.ts-type,
+.ts-attribute,
+.ts-module {
+  color: var(--base0A);
+}
+
+.ts-function {
+  color: var(--base0D);
+}
+
+.ts-builtin,
+.ts-constructor,
+.ts-operator {
+  color: var(--sky);
+}
+
+.ts-constant,
+.ts-number {
+  color: var(--base09);
+}
+
+.ts-string {
+  color: var(--base0B);
+}
+
+.ts-escape,
+.ts-preproc {
+  color: var(--pink);
+}
+
+.ts-punctuation {
+  color: var(--overlay2);
+}
+
+.ts-label {
+  color: var(--sapphire);
+}
+
+.ts-variable {
+  color: var(--base05);
+}
+
+.ts-variable-builtin,
+.ts-error {
+  color: var(--base08);
+}
+
+.ts-parameter {
+  color: var(--maroon);
+}
+
+.ts-member {
+  color: var(--base07);
+}

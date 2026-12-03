@@ -1,0 +1,19 @@
+{
+  "name": "haydenheroux.com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build tooling for the Hugo site: tree-sitter syntax highlighting of the generated HTML.",
+  "scripts": {
+    "build": "hugo build --gc --cleanDestinationDir --minify && npm run highlight",
+    "build:local": "hugo build --gc --cleanDestinationDir --minify --baseURL http://localhost:8080/ && npm run highlight",
+    "highlight": "node tools/treesitter-highlight.mjs public",
+    "preview": "npm run build:local && npm run serve:local",
+    "serve": "hugo server",
+    "serve:local": "node tools/serve.mjs public --port 8080"
+  },
+  "devDependencies": {
+    "tree-sitter-wasms": "0.1.13",
+    "web-tree-sitter": "0.24.7"
+  }
+}

@@ -129,6 +129,11 @@ jobs:
             --baseURL "${BASE_URL}/" \
             --cacheDir "${{ runner.temp }}/.cache/hugo"
 
+      - name: Highlight code blocks
+        run: |
+          echo "Highlighting code blocks with tree-sitter..."
+          node tools/treesitter-highlight.mjs public
+
       - name: Cache save
         uses: actions/cache/save@v6
         with:

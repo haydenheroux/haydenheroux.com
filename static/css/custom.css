@@ -3,6 +3,25 @@
 /* KaTeX stylesheet — version pinned to the KaTeX embedded in Hugo. */
 @import url("https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css");
 
+/* Chroma highlighting: only used for languages tree-sitter can't handle.
+   Generated with `hugo gen chromastyles --style catppuccin-macchiato`. */
+@import url("chroma.css");
+
+/* Tree-sitter highlighting for the blocks tools/treesitter-highlight.mjs
+   rewrites after the build. */
+@import url("treesitter.css");
+
+/* Code blocks */
+/* risotto colours <code> separately from <pre>; let it inherit instead so
+   tokens neither highlighter tags with a class keep the block's text colour. */
+.highlight code {
+  color: inherit;
+}
+
+.highlight pre.ts {
+  tab-size: 4;
+}
+
 /* Math */
 .katex { font-size: 1.05em; }
 
@@ -15,7 +34,7 @@
 
 /* Mermaid diagrams */
 pre.mermaid {
-  background: transparent;
+  background: transparent !important;
   border: 0;
   padding: 0;
   text-align: center;
